@@ -1,6 +1,5 @@
-from pathlib import Path
-p=Path("/mnt/data/index.html")
-html = r'''<!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -30,6 +29,8 @@ table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;
 .detail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.detail-box{background:#1b1b18;border:1px solid #30302a;border-radius:9px;padding:14px;min-width:0}.detail-box span{display:block;color:#999;font-size:10px;margin-bottom:8px}.detail-box b{font:700 17px Manrope;color:#f1c34f;overflow-wrap:anywhere}.shift-list{margin-top:16px}.shift-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px 0;border-bottom:1px solid #30302a;font-size:12px;color:#bbb}.shift-row strong{color:#eee}.selected-date-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.empty-detail{padding:22px 4px;color:#999;font-size:12px}
 @media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
 @media(max-width:700px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.hamb{display:block}.top{height:72px;padding:0 15px;gap:12px}.top>div:nth-child(2){margin-right:auto}.date{display:none}.content{padding:19px 14px 35px}.welcome{align-items:flex-start;gap:10px;flex-direction:column}.welcome h2{font-size:22px}.stats{gap:9px}.card{padding:13px}.card strong{font-size:20px}.panel{padding:16px}.actions{display:grid;grid-template-columns:1fr 1fr}.btn{padding:12px 7px}.clocktime{font-size:40px}footer{padding:18px 14px}.calendar-grid{gap:4px}.calendar-day{min-height:65px;padding:6px 4px}.day-hours,.day-pay{font-size:8px}.calendar-weekday{font-size:8px}.detail-grid{grid-template-columns:repeat(2,1fr)}.calendar-head h3{font-size:14px}.calendar-head .btn{font-size:10px;padding:8px}.shift-row{font-size:10px}}
+.manual-entry{margin-top:22px;padding:17px;border:1px solid #393528;background:#1a1915;border-radius:10px}.manual-entry>p{margin:8px 0 14px}.manual-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:13px}.manual-fields label{display:block;color:#aaa;font-size:11px}.manual-fields input{display:block;width:100%;margin-top:7px;padding:11px;background:#0b0b0a;border:1px solid #393932;border-radius:8px;color:#fff;color-scheme:dark}.manual-fields input:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+@media(max-width:700px){.manual-fields{grid-template-columns:1fr 1fr}.manual-entry{padding:13px}}
 </style>
 </head>
 <body>
@@ -52,57 +53,54 @@ table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;
   <section class="page active" id="dashboard">
    <div class="welcome"><div><div class="eyebrow gold">YOUR WORK, AT A GLANCE</div><h2 id="greeting">Welcome back 👋</h2><p>Keep track of your working hours and earnings.</p></div><span class="pill" id="workStatus">● NOT CLOCKED IN</span></div>
    <div class="stats">
-    <div class="card"><label>TODAY'S HOURS</label><strong id="todayHours">0h 00m</strong><small>Live working time</small></div>
-    <div class="card"><label>THIS WEEK</label><strong id="weekHours">0h 00m</strong><small>Monday – Sunday</small></div>
-    <div class="card"><label>MONTHLY HOURS</label><strong id="monthHours">0.0 h</strong><small id="remaining">160-hour target</small></div>
-    <div class="card"><label>ESTIMATED EARNINGS</label><strong id="monthPay">€0.00</strong><small id="rateCaption">At €7.90 per hour</small></div>
+    <div class="card"><label>TODAY'S HOURS</label><strong id="todayHours">0h 0m</strong><small>Hours worked today</small></div>
+    <div class="card"><label>THIS WEEK</label><strong id="weekHours">0h 0m</strong><small>Weekly working time</small></div>
+    <div class="card"><label>THIS MONTH</label><strong id="monthHours">0.0 h</strong><small id="remaining">160 h target</small></div>
+    <div class="card"><label>MONTHLY EARNINGS</label><strong id="monthPay">€0.00</strong><small>At your hourly rate</small></div>
    </div>
    <div class="grid">
-    <section class="panel"><div class="panelhead"><div><div class="eyebrow">TIME CLOCK</div><h3>Attendance control</h3></div><span class="status" id="smallStatus">Off duty</span></div><div class="clock"><div class="clocktime" id="liveClock">00:00:00</div><div class="clockdate" id="clockDate"></div></div><div class="actions"><button class="btn primary" id="clockIn">↗ Clock in</button><button class="btn danger" id="clockOut">↙ Clock out</button></div><p class="hint">No break tracking. Your full time between clock-in and clock-out is counted as working time.</p></section>
-    <section class="panel"><div class="eyebrow">PAY RATE</div><h3>Your earnings</h3><div class="earning" id="earnBig">€0.00</div><div class="muted">Estimated earnings this month</div><div class="line"><span>Hourly wage</span><b id="rateLabel">€7.90</b></div><div class="line"><span>Tax deduction</span><b class="green">€0.00 (0%)</b></div><div class="line"><span>Net estimate</span><b id="netLabel">€0.00</b></div><div class="progresslabel"><span>Monthly target</span><b id="progressText">0%</b></div><div class="progress"><i id="progressBar" style="width:0%"></i></div></section>
+    <div class="panel">
+     <div class="panelhead"><div><div class="eyebrow">TIME TRACKER</div><h3>Today's shift</h3></div><span class="status" id="smallStatus">Off duty</span></div>
+     <div class="clock"><div class="clocktime" id="liveClock">00:00:00</div><div class="clockdate" id="clockDate"></div><div class="earning" id="trackerTime">0h 0m</div><div class="muted" id="trackerState">You are currently off duty.</div></div>
+     <div class="actions"><button class="btn primary" id="clockIn">▶ Clock In</button><button class="btn danger" id="clockOut" disabled>■ Clock Out</button></div>
+     <p class="hint">Your working time is tracked automatically. No break deductions.</p>
+    </div>
+    <div class="panel"><div class="eyebrow">MONTHLY OVERVIEW</div><h3>Your earnings</h3><div class="earning" id="earnBig">€0.00</div><div class="muted">Estimated earnings this month</div><div class="line"><span>Hourly rate</span><b id="rateLabel">€7.90</b></div><div class="line"><span>Total hours</span><b id="payHours">0.00 h</b></div><div class="line"><span>Gross pay</span><b id="grossPay">€0.00</b></div><div class="line"><span>Net pay (no deductions)</span><b class="green" id="netLabel">€0.00</b></div><div class="progresslabel"><span>Monthly target</span><b id="progressText">0%</b></div><div class="progress"><i id="progressBar" style="width:0%"></i></div></div>
    </div>
-   <section class="panel"><div class="panelhead"><div><div class="eyebrow">LATEST ACTIVITY</div><h3>Recent attendance</h3></div><button class="btn" data-goto="attendance">View all →</button></div><div id="recentTable"></div></section>
+   <div class="panel"><div class="panelhead"><div><div class="eyebrow">LATEST ACTIVITY</div><h3>Recent work sessions</h3></div><button class="btn" data-goto="attendance">View all</button></div><div id="recentTable"></div></div>
   </section>
-  <section class="page" id="tracker"><div class="pageintro"><div class="eyebrow">LIVE ATTENDANCE</div><h2>Time tracker</h2><p class="muted">Clock in when you start and clock out when you finish. No break time is deducted.</p></div><section class="panel center"><div class="bigtime" id="trackerTime">0h 00m</div><p class="muted" id="trackerState">You are currently off duty.</p><div class="actions" style="justify-content:center;margin-top:28px"><button class="btn primary" id="clockIn2">↗ Clock in</button><button class="btn danger" id="clockOut2">↙ Clock out</button></div></section></section>
-  <section class="page" id="calendar">
-   <div class="pageintro"><div class="eyebrow">MONTHLY OVERVIEW</div><h2>Work calendar</h2><p class="muted">Choose a date to see when you entered, when you left, total hours and total pay for that day.</p></div>
-   <section class="panel"><div class="calendar-head"><button class="btn" id="prevMonth">← Previous</button><h3 id="calendarMonth"></h3><button class="btn" id="nextMonth">Next →</button></div><div class="calendar-grid" id="calendarGrid"></div></section>
-   <section class="panel"><div class="eyebrow">DAILY WORK DETAILS</div><h3 id="selectedDateTitle">Select a date</h3><div id="selectedDayContent" class="empty-detail">Tap a calendar date to see your work details.</div></section>
-  </section>
-  <section class="page" id="attendance"><section class="panel"><div class="panelhead"><div><div class="eyebrow">YOUR RECORDS</div><h3>Attendance history</h3></div><button class="btn" id="exportCsv">↓ Export CSV</button></div><div id="allTable"></div></section></section>
-  <section class="page" id="salary"><div class="pageintro"><div class="eyebrow">PAYROLL OVERVIEW</div><h2>Salary & reports</h2><p class="muted">Your estimated earnings are calculated using payable hours × hourly wage, with no automatic tax deduction.</p></div><div class="stats"><div class="card"><label>MONTHLY HOURS</label><strong id="payHours">0.00 h</strong></div><div class="card"><label>GROSS EARNINGS</label><strong id="grossPay">€0.00</strong></div><div class="card"><label>DEDUCTIONS</label><strong>€0.00</strong><small>No automatic deductions</small></div><div class="card"><label>NET ESTIMATE</label><strong id="netPay">€0.00</strong></div></div><section class="panel"><div class="eyebrow">PAY CALCULATION</div><h3>Salary breakdown</h3><div class="line"><span>Payable hours this month</span><b id="breakdownHours">0.00 h</b></div><div class="line"><span>Hourly wage</span><b id="breakdownRate">€7.90</b></div><div class="line"><span>Gross earnings</span><b id="breakdownGross">€0.00</b></div><div class="line"><span>Tax / deductions</span><b class="green">€0.00</b></div><div class="total"><span>Estimated total pay</span><strong id="breakdownNet">€0.00</strong></div><button class="btn" id="exportCsv2">↓ Download attendance CSV</button></section></section>
-  <section class="page" id="settings"><section class="panel"><div class="eyebrow">PREFERENCES</div><h3>Work settings</h3><div class="formrow"><label for="hourlyRate">Hourly wage (€)</label><input id="hourlyRate" type="number" min="0" step="0.01" value="7.90"></div><div class="formrow"><label for="targetHours">Monthly working-hour target</label><input id="targetHours" type="number" min="1" value="160"></div><div class="line"><span>Tax deduction</span><b class="green">Disabled — 0%</b></div><p class="hint">Wage, target and attendance are saved in this browser on this device.</p></section></section>
+  <section class="page" id="tracker"><div class="pageintro"><div class="eyebrow gold">TRACK YOUR TIME</div><h2>Time tracker</h2><p class="muted">Start and finish your working day with one click.</p></div><div class="panel center"><div class="eyebrow">CURRENT TIME</div><div class="bigtime" id="liveClock2">00:00:00</div><p class="muted" id="clockDate2"></p><div class="earning" id="trackerTime2">0h 0m</div><p class="muted" id="trackerState2">You are currently off duty.</p><div class="actions" style="justify-content:center;margin-top:25px"><button class="btn primary" id="clockIn2">▶ Clock In</button><button class="btn danger" id="clockOut2" disabled>■ Clock Out</button></div></div></section>
+  <section class="page" id="calendar"><div class="pageintro"><div class="eyebrow gold">YOUR WORK HISTORY</div><h2>Work calendar</h2><p class="muted">Select a date to view hours, clock-in/out times and daily earnings.</p></div><div class="panel"><div class="calendar-head"><button class="btn" id="prevMonth">← Previous</button><h3 id="calendarMonth"></h3><button class="btn" id="nextMonth">Next →</button></div><div class="calendar-grid" id="calendarGrid"></div><div class="line" style="margin-top:16px"><span>Selected date</span><b id="selectedDateTitle">Today</b></div><div id="selectedDayContent"></div></div></section>
+  <section class="page" id="attendance"><div class="pageintro"><div class="eyebrow gold">WORK HISTORY</div><h2>Attendance</h2><p class="muted">All your recorded work sessions.</p></div><div class="panel"><div class="panelhead"><h3>Attendance records</h3><button class="btn" id="exportCsv">↓ Export CSV</button></div><div id="allTable"></div></div></section>
+  <section class="page" id="salary"><div class="pageintro"><div class="eyebrow gold">YOUR PAY</div><h2>Salary & reports</h2><p class="muted">Your earnings are calculated using your recorded working hours.</p></div><div class="panel"><div class="eyebrow">CURRENT MONTH ESTIMATE</div><div class="earning" id="netPay">€0.00</div><div class="line"><span>Hours worked</span><b id="breakdownHours">0.00 h</b></div><div class="line"><span>Hourly rate</span><b id="breakdownRate">€7.90</b></div><div class="line"><span>Gross earnings</span><b id="breakdownGross">€0.00</b></div><div class="line"><span>Deductions</span><b>€0.00</b></div><div class="total"><span>Total pay</span><strong id="breakdownNet">€0.00</strong></div><button class="btn" id="exportCsv2">↓ Download attendance report</button></div></section>
+  <section class="page" id="settings"><div class="pageintro"><div class="eyebrow gold">PREFERENCES</div><h2>Settings</h2><p class="muted">Manage your hourly rate and monthly work target.</p></div><div class="panel"><div class="formrow"><label for="hourlyRate">Hourly rate (€)</label><input id="hourlyRate" type="number" min="0" step="0.01" value="7.90"></div><div class="formrow"><label for="targetHours">Monthly target (hours)</label><input id="targetHours" type="number" min="1" step="1" value="160"></div><p class="hint">Your hourly rate is €7.90 by default. No taxes or deductions are applied.</p></div></section>
  </div>
- <footer>© <span id="year"></span> HLEBČEK WORK TRACKER · Built for a better workday.</footer>
+ <footer>HLEBČEK WORK TRACKER · PERSONAL TIME & EARNINGS · <span id="year"></span></footer>
 </main>
 <script>
-(() => {
-'use strict';
-const STORAGE_KEY='hlebcek-attendance-v3', RATE_KEY='hlebcek-rate-v3', TARGET_KEY='hlebcek-target-v3';
+(()=>{
 const $=id=>document.getElementById(id);
-const money=n=>new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(Number.isFinite(n)?n:0);
-const pad=n=>String(n).padStart(2,'0');
-function localDateKey(date){return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`;}
-function today(){return localDateKey(new Date());}
-function parseDate(key){const [y,m,d]=key.split('-').map(Number);return new Date(y,m-1,d,12,0,0);}
-function fmtSeconds(value){let seconds=Math.max(0,Math.floor(value||0));const h=Math.floor(seconds/3600),m=Math.floor((seconds%3600)/60);return `${h}h ${pad(m)}m`;}
-function timeText(iso){return new Date(iso).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
-function safeLoad(){try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(data)?data:[];}catch{return [];}}
-let records=safeLoad().map(r=>({...r, status:r.end?'complete':'working'}));
-let rate=Number(localStorage.getItem(RATE_KEY));if(!Number.isFinite(rate)||rate<0)rate=7.90;
-let target=Number(localStorage.getItem(TARGET_KEY));if(!Number.isFinite(target)||target<1)target=160;
+const RATE_KEY='hlebcek_hourly_rate',TARGET_KEY='hlebcek_monthly_target',DATA_KEY='hlebcek_work_records';
+let rate=Number(localStorage.getItem(RATE_KEY))||7.90;
+let target=Number(localStorage.getItem(TARGET_KEY))||160;
+let records=[];try{records=JSON.parse(localStorage.getItem(DATA_KEY)||'[]');}catch(e){records=[];}
 let calendarCursor=new Date();calendarCursor.setDate(1);
-let selectedDate=today();
-function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(records));}
-function duration(record,now=Date.now()){const start=new Date(record.start).getTime();const end=record.end?new Date(record.end).getTime():now;return Math.max(0,(end-start)/1000);}
-function activeRecord(){return records.find(r=>!r.end)||null;}
-function clockIn(){if(activeRecord()){alert('You are already clocked in. Clock out before starting another shift.');return;}const now=new Date();records.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2),date:localDateKey(now),start:now.toISOString(),end:null});save();renderAll();}
-function clockOut(){const record=activeRecord();if(!record){alert('You are not currently clocked in.');return;}record.end=new Date().toISOString();save();renderAll();}
-function recordsForDate(key){return records.filter(r=>r.date===key).sort((a,b)=>new Date(a.start)-new Date(b.start));}
+let selectedDate=new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date();return localDateKey(d);};
+function localDateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function parseDate(key){const [y,m,d]=key.split('-').map(Number);return new Date(y,m-1,d,12);}
+function money(n){return new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(n);}
+function fmtSeconds(s){s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor((s%3600)/60);return `${h}h ${m}m`;}
+function duration(r,now=Date.now()){return Math.max(0,((r.end?new Date(r.end).getTime():now)-new Date(r.start).getTime())/1000);}
 function totalSeconds(list,now=Date.now()){return list.reduce((sum,r)=>sum+duration(r,now),0);}
-function weekStartKey(){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return localDateKey(d);}
-function inCurrentWeek(record){const d=parseDate(record.date);const start=parseDate(weekStartKey());const end=new Date(start);end.setDate(end.getDate()+7);return d>=start&&d<end;}
-function renderTable(list){if(!list.length)return '<div class="empty">No attendance records yet.<b>Clock in to create your first record.</b></div>';return `<div style="overflow:auto"><table><thead><tr><th>DATE</th><th>TIME IN</th><th>TIME OUT</th><th>TOTAL HOURS</th><th>DAILY PAY</th><th>STATUS</th></tr></thead><tbody>${list.map(r=>{const secs=duration(r),hours=secs/3600;return `<tr><td>${parseDate(r.date).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}</td><td>${timeText(r.start)}</td><td>${r.end?timeText(r.end):'Still working'}</td><td><b>${fmtSeconds(secs)}</b></td><td>${money(hours*rate)}</td><td><span class="status ${r.end?'done':''}">${r.end?'Complete':'Working'}</span></td></tr>`;}).join('')}</tbody></table></div>`;}
+function recordsForDate(date){return records.filter(r=>r.date===date).sort((a,b)=>new Date(a.start)-new Date(b.start));}
+function activeRecord(){return records.find(r=>!r.end);}
+function save(){localStorage.setItem(DATA_KEY,JSON.stringify(records));}
+function timeText(value){return new Date(value).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
+function inCurrentWeek(r){const d=new Date();const day=(d.getDay()+6)%7;const monday=new Date(d.getFullYear(),d.getMonth(),d.getDate()-day);monday.setHours(0,0,0,0);return new Date(r.start)>=monday;}
+function clockIn(){if(activeRecord())return;const start=new Date();records.push({id:Date.now().toString(36),date:today(),start:start.toISOString(),end:null});save();renderAll();}
+function clockOut(){const r=activeRecord();if(!r)return;r.end=new Date().toISOString();save();renderAll();}
+function renderTable(list){if(!list.length)return '<div class="empty">No work sessions recorded yet.</div>';return `<div style="overflow:auto"><table><thead><tr><th>DATE</th><th>CLOCK IN</th><th>CLOCK OUT</th><th>STATUS</th></tr></thead><tbody>${list.map(r=>`<tr><td>${r.date}</td><td>${timeText(r.start)}</td><td>${r.end?timeText(r.end):'—'}</td><td><span class="status ${r.end?'done':''}">${r.end?'Complete':'Working'}</span></td></tr>`).join('')}</tbody></table></div>`;}
 function renderDashboard(){const now=Date.now(),monthKey=today().slice(0,7),month=records.filter(r=>r.date.slice(0,7)===monthKey),week=records.filter(inCurrentWeek),day=records.filter(r=>r.date===today());const todaySec=totalSeconds(day,now),weekSec=totalSeconds(week,now),monthHours=totalSeconds(month,now)/3600,pay=monthHours*rate,active=activeRecord();
 $('todayHours').textContent=fmtSeconds(todaySec);$('weekHours').textContent=fmtSeconds(weekSec);$('monthHours').textContent=monthHours.toFixed(1)+' h';$('remaining').textContent=Math.max(0,target-monthHours).toFixed(1)+' h remaining to target';$('monthPay').textContent=money(pay);$('earnBig').textContent=money(pay);$('netLabel').textContent=money(pay);$('rateLabel').textContent=money(rate);$('rateCaption').textContent=`At ${money(rate)} per hour`;
 $('progressText').textContent=Math.min(100,monthHours/target*100).toFixed(0)+'%';$('progressBar').style.width=Math.min(100,monthHours/target*100)+'%';
@@ -115,9 +113,36 @@ function renderHeader(){const now=new Date();$('todayDate').textContent=now.toLo
 function renderCalendar(){const year=calendarCursor.getFullYear(),month=calendarCursor.getMonth();$('calendarMonth').textContent=calendarCursor.toLocaleDateString('en-GB',{month:'long',year:'numeric'});const first=new Date(year,month,1),offset=(first.getDay()+6)%7,days=new Date(year,month+1,0).getDate(),prevDays=new Date(year,month,0).getDate();const labels=['MON','TUE','WED','THU','FRI','SAT','SUN'];let html=labels.map(label=>`<div class="calendar-weekday">${label}</div>`).join('');
 for(let i=0;i<42;i++){let day,monthOffset;if(i<offset){day=prevDays-offset+i+1;monthOffset=-1;}else if(i>=offset+days){day=i-offset-days+1;monthOffset=1;}else{day=i-offset+1;monthOffset=0;}const date=new Date(year,month+monthOffset,day,12),key=localDateKey(date),list=recordsForDate(key),seconds=totalSeconds(list),hours=seconds/3600,pay=hours*rate;html+=`<button type="button" class="calendar-day ${monthOffset?'muted-day':''} ${key===selectedDate?'selected':''} ${key===today()?'today-day':''}" data-date="${key}" aria-label="${key}${list.length?`, ${fmtSeconds(seconds)}, ${money(pay)}`:''}"><span class="day-number">${day}</span>${list.length?`<span class="day-hours">${fmtSeconds(seconds)}</span><span class="day-pay">${money(pay)}</span>`:''}</button>`;}
 $('calendarGrid').innerHTML=html;$('calendarGrid').querySelectorAll('[data-date]').forEach(button=>button.addEventListener('click',()=>{selectedDate=button.dataset.date;renderCalendar();renderSelectedDate();}));renderSelectedDate();}
-function renderSelectedDate(){const date=parseDate(selectedDate),list=recordsForDate(selectedDate);$('selectedDateTitle').textContent=date.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});if(!list.length){$('selectedDayContent').innerHTML='<div class="empty-detail">No working hours recorded for this date.</div>';return;}const secs=totalSeconds(list),hours=secs/3600,pay=hours*rate;const firstIn=list[0].start,lastOut=list[list.length-1].end;let detail=`<div class="detail-grid"><div class="detail-box"><span>FIRST TIME IN</span><b>${timeText(firstIn)}</b></div><div class="detail-box"><span>LAST TIME OUT</span><b>${lastOut?timeText(lastOut):'Still working'}</b></div><div class="detail-box"><span>TOTAL HOURS WORKED</span><b>${fmtSeconds(secs)}</b></div><div class="detail-box"><span>TOTAL PAY THAT DAY</span><b>${money(pay)}</b></div></div>`;
-if(list.length>1){detail+='<div class="shift-list"><div class="eyebrow" style="margin:15px 0 5px">ALL WORK SESSIONS</div>'+list.map((r,i)=>`<div class="shift-row"><span>Session ${i+1}</span><span>In: <strong>${timeText(r.start)}</strong></span><span>Out: <strong>${r.end?timeText(r.end):'Still working'}</strong></span></div>`).join('')+'</div>';}
-detail+='<div class="selected-date-actions"><button type="button" class="btn" id="exportSelectedDay">↓ Export this date</button></div>';$('selectedDayContent').innerHTML=detail;$('exportSelectedDay').addEventListener('click',()=>exportCSV(list,`hlebcek-${selectedDate}.csv`));}
+function renderSelectedDate(){
+ const date=parseDate(selectedDate),list=recordsForDate(selectedDate);
+ $('selectedDateTitle').textContent=date.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const secs=totalSeconds(list),hours=secs/3600,pay=hours*rate;
+ let detail='';
+ if(list.length){
+  const firstIn=list[0].start,lastOut=list[list.length-1].end;
+  detail+=`<div class="detail-grid"><div class="detail-box"><span>FIRST TIME IN</span><b>${timeText(firstIn)}</b></div><div class="detail-box"><span>LAST TIME OUT</span><b>${lastOut?timeText(lastOut):'Still working'}</b></div><div class="detail-box"><span>TOTAL HOURS WORKED</span><b>${fmtSeconds(secs)}</b></div><div class="detail-box"><span>TOTAL PAY THAT DAY</span><b>${money(pay)}</b></div></div>`;
+  detail+='<div class="shift-list"><div class="eyebrow" style="margin:15px 0 5px">WORK SESSIONS</div>'+list.map((r,i)=>`<div class="shift-row"><span>Session ${i+1}</span><span>In: <strong>${timeText(r.start)}</strong></span><span>Out: <strong>${r.end?timeText(r.end):'Still working'}</strong></span></div>`).join('')+'</div>';
+ } else {
+  detail+='<div class="empty-detail">No working hours recorded for this date yet. If you forgot to clock in or out, add your hours below.</div>';
+ }
+ detail+=`<div class="manual-entry"><div class="eyebrow">ADD MISSED WORK HOURS</div><p class="muted">Enter the time you started and finished. The app will calculate the hours and €${rate.toFixed(2)}/hour earnings automatically.</p><div class="manual-fields"><label>Time entered<input type="time" id="manualStart" value="09:00" required></label><label>Time left<input type="time" id="manualEnd" value="17:00" required></label></div><button type="button" class="btn primary" id="addManualEntry">＋ Add working hours</button><div class="hint" id="manualMessage" aria-live="polite"></div></div>`;
+ if(list.length)detail+='<div class="selected-date-actions"><button type="button" class="btn" id="exportSelectedDay">↓ Export this date</button></div>';
+ $('selectedDayContent').innerHTML=detail;
+ const addButton=$('addManualEntry');
+ addButton.addEventListener('click',()=>{
+  const startValue=$('manualStart').value,endValue=$('manualEnd').value,msg=$('manualMessage');
+  if(!startValue||!endValue){msg.textContent='Please enter both start and finish times.';return;}
+  const [sy,sm,sd]=selectedDate.split('-').map(Number),[sh,smin]=startValue.split(':').map(Number),[eh,emin]=endValue.split(':').map(Number);
+  const start=new Date(sy,sm-1,sd,sh,smin,0,0),end=new Date(sy,sm-1,sd,eh,emin,0,0);
+  if(end<=start)end.setDate(end.getDate()+1);
+  if(end.getTime()>Date.now()){msg.textContent='The finish time cannot be in the future.';return;}
+  const overlap=records.some(r=>{const rs=new Date(r.start).getTime(),re=r.end?new Date(r.end).getTime():Date.now();return start.getTime()<re&&end.getTime()>rs;});
+  if(overlap){msg.textContent='These times overlap with an existing work session. Please check your records.';return;}
+  records.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),date:selectedDate,start:start.toISOString(),end:end.toISOString()});
+  records.sort((a,b)=>new Date(b.start)-new Date(a.start));save();renderAll();renderCalendar();renderSelectedDate();
+ });
+ if(list.length)$('exportSelectedDay').addEventListener('click',()=>exportCSV(list,`hlebcek-${selectedDate}.csv`));
+}
 function exportCSV(list=records,filename='hlebcek-attendance.csv'){const rows=[['Date','Clock in','Clock out','Total hours','Hourly rate EUR','Total pay EUR'],...list.map(r=>{const hours=duration(r)/3600;return [r.date,timeText(r.start),r.end?timeText(r.end):'Still working',hours.toFixed(2),rate.toFixed(2),(hours*rate).toFixed(2)];})];const csv=rows.map(row=>row.map(value=>'"'+String(value).replaceAll('"','""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=filename;document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);}
 function go(page){document.querySelectorAll('.page').forEach(section=>section.classList.toggle('active',section.id===page));document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.page===page));const titles={dashboard:'Overview',tracker:'Time tracker',calendar:'Work calendar',attendance:'Attendance',salary:'Salary & reports',settings:'Settings'};$('title').textContent=titles[page]||'Overview';$('sidebar').classList.remove('open');if(page==='calendar')renderCalendar();}
 document.querySelectorAll('.nav button').forEach(button=>button.addEventListener('click',()=>go(button.dataset.page)));document.querySelectorAll('[data-goto]').forEach(button=>button.addEventListener('click',()=>go(button.dataset.goto)));
@@ -135,6 +160,4 @@ renderAll();renderCalendar();setInterval(renderAll,1000);
 })();
 </script>
 </body>
-</html>'''
-p.write_text(html, encoding="utf-8")
-print("Wrote complete standalone HTML:", len(html), "characters")
+</html>
